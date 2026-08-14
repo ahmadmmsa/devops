@@ -386,6 +386,8 @@ tail -f /var/log/nginx/*.log /var/log/mysql/*.log
 
 # Find and delete old log files
 find /var/log -name "*.log" -mtime +30 -delete
+# Find and move
+find . -type f -name "*.txt" -exec mv -t /path/to/destination/ {} +
 ```
 
 ---
@@ -1061,6 +1063,19 @@ cp /usr/share/applications/google-chrome.desktop ~/.config/autostart/
 ```
 
 ```bash
+# install grep on steroids
+apt install ripgrep
+
+# install youtube downloader
+apt install yt-dlp ffmpeg atomicparsley
+curl -fsSL https://deno.land/install.sh | sh
+
+```
+
+```bash
+# skips the bundled Node-wrapper rg
+export USE_BUILTIN_RIPGREP=0
+
 alias open='xdg-open'
 alias update='sudo apt update'
 alias upgrade='sudo apt upgrade'
@@ -1078,6 +1093,9 @@ alias dldir='cd $HOME/Downloads'
 # -o "%(uploader)s - %(title)s.%(ext)s"
 # create dirs
 # yt-dlp -P ~/Music -o "%(uploader)s/%(title)s.%(ext)s"
+# timestamps download
+# yt-dlp --download-sections "*00:05:30-00:10:00" "VIDEO_URL"
+# yt-dlp --download-sections "*01:23:45-" "VIDEO_URL"
 alias ytd='yt-dlp -f "bv*+ba/b" --merge-output-format mp4 --embed-metadata --embed-thumbnail -o "%(title)s.%(ext)s"'
 alias yta='yt-dlp -x --audio-format mp3 -o "%(title)s.%(ext)s"'
 
@@ -1099,27 +1117,19 @@ Download torrents using aria2
 mkdir -p ~/.local/bin && cat <<'CREATE_AUTO_SCRIPT' > ~/.local/bin/dl-torrent.sh
 #!/bin/bash
 set -euo pipefail
-
 DOWNLOADS="$HOME/Downloads"
-
 log() { logger -t "dl-torrent" "$*"; }
-
 inotifywait -m -e moved_to --format '%w%f' "$DOWNLOADS" 2>/dev/null |
 while IFS= read -r file; do
     [[ -f "$file" ]] || continue
-
     name="${file##*/}"
     ext="${name##*.}"
     [[ "${ext,,}" == "torrent" ]] || continue
-
     x-terminal-emulator -e bash -c '
         aria2c -x 16 -s 16 --seed-time=0 --dir="$1/movies" "$2" &&
         rm -f "$2" &&
         logger -t dl-torrent "aria2c finished and cleaned $3" ||
         logger -t dl-torrent "WARN: aria2c failed for $3"
-
-        # Keep the terminal open if you want to see the output.
-        # Remove this line if you want the terminal to close immediately.
         exec bash
     ' _ "$DOWNLOADS" "$file" "$name" &
 done

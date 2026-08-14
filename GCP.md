@@ -68,7 +68,7 @@ gcloud compute instances list --filter="name=('<instance-name>')"
 
 ```bash
 # create VM (full)
-gcloud compute instances create privatenet-us-vm --zone=europe-southwest1-b \
+gcloud compute instances create <vm-name> --zone=europe-southwest1-b \
     --machine-type=e2-micro --subnet=privatesubnet-us \
     --image-family=debian-11 --image-project=debian-cloud \
     --boot-disk-size=10GB --boot-disk-type=pd-standard \
@@ -119,7 +119,7 @@ gcloud compute instances delete <instance-name> --zone europe-southwest1-b
 ## File transfer
 ```bash
 # copy a dir up to a VM (Cloud Shell)
-gcloud compute scp -r ./odoo-custom-addons <instance-name>:/tmp --zone=europe-west3-c
+gcloud compute scp -r ./current-folder <instance-name>:/tmp --zone=europe-west3-c
 
 # rsync straight to the instance's external SSH
 rsync -avzP ./folder-name/ \
