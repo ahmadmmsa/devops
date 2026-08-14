@@ -1096,8 +1096,8 @@ alias dldir='cd $HOME/Downloads'
 # timestamps download
 # yt-dlp --download-sections "*00:05:30-00:10:00" "VIDEO_URL"
 # yt-dlp --download-sections "*01:23:45-" "VIDEO_URL"
-alias ytd='yt-dlp -f "bv*+ba/b" --merge-output-format mp4 --embed-metadata --embed-thumbnail -o "%(title)s.%(ext)s"'
-alias yta='yt-dlp -x --audio-format mp3 -o "%(title)s.%(ext)s"'
+alias yta='yt-dlp -x --audio-format mp3 --audio-quality 0 -P ~/youtube -o "%(title)s.%(ext)s"'
+alias ytd='yt-dlp -f "bv*+ba/b" --merge-output-format mp4 --convert-thumbnails jpg --embed-metadata --embed-thumbnail -P ~/youtube -o "%(title)s.%(ext)s"'
 
 ```
 
