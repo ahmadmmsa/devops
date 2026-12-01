@@ -1,6 +1,6 @@
 # PostgreSQL
 
-Day-to-day PostgreSQL 18 on Ubuntu: client install, `psql` meta-commands, users and databases, backup/restore, and opening the server to remote hosts. For the HA cluster see [HA-PostgreSQL](HA-PostgreSQL.md); for SQL syntax see [SQL/](../SQL/SELECT.md).
+Day-to-day PostgreSQL 18 on Ubuntu: client install, `psql` meta-commands, users and databases, backup/restore, and opening the server to remote hosts. For the HA cluster see [HA/PostgreSQL](../HA/PostgreSQL.md); for SQL syntax see [SELECT](SELECT.md).
 
 - [Install client](#install-client)
 - [psql meta-commands](#psql-meta-commands)

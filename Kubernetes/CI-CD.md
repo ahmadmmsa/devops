@@ -1,6 +1,6 @@
 # Kubernetes CI/CD
 
-Getting images from a build host into the cluster: what CI/CD means, which platforms do it, and the two homelab workflows I use (Docker Hub, and a private registry). Cluster setup lives in [k8s](k8s.md).
+Getting images from a build host into the cluster: what CI/CD means, which platforms do it, and the two homelab workflows I use (Docker Hub, and a private registry). Cluster setup lives in [Kubernetes](README.md).
 
 - [CI vs CD](#ci-vs-cd)
 - [Platforms](#platforms)

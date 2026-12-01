@@ -1,6 +1,6 @@
 # Linux: My Stuff
 
-My own Ubuntu desktop setup: defaults, tools, shell aliases, and systemd user services that auto-download torrents and sort `~/Downloads`. The general toolbox is in [Linux](Linux.md).
+My own Ubuntu desktop setup: defaults, tools, shell aliases, and systemd user services that auto-download torrents and sort `~/Downloads`. The general toolbox is in [Linux](README.md).
 
 - [Desktop setup](#desktop-setup)
 - [Tools](#tools)

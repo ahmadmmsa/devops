@@ -226,4 +226,4 @@ Run it:
 - [ ] Retarget everything for **Windows Server 2025**.
 - [x] Pass `-VM $_` directly into `Get-VMHardDiskDrive` (faster + more reliable than the `.Name` string) — applied in [Inspect](#inspect--list-vms).
 - [x] **Single-select pass:** fold the calculated property into the initial `Select-Object` to drop a pipeline stage and cut memory overhead — applied above.
-- [ ] Optimize the pipeline further and build a **full end-to-end automation script** like the one in [Linux/KVM.md](../Linux/KVM.md) (cloud-image download → provision → first-boot config), the Hyper-V equivalent of the KVM `virt-install` automation.
+- [ ] Optimize the pipeline further and build a **full end-to-end automation script** like the one in [KVM-Automation](KVM-Automation.md) (cloud-image download → provision → first-boot config), the Hyper-V equivalent of the KVM `virt-install` automation.

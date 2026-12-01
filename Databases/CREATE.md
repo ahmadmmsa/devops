@@ -269,5 +269,5 @@ REVOKE INSERT ON orders FROM appuser;
 \du                                                   -- psql: list roles
 ```
 
-> See [Linux/PostgreSQL.md](../Linux/PostgreSQL.md) and [Linux/HA-PostgreSQL.md](../Linux/HA-PostgreSQL.md)
+> See [PostgreSQL](PostgreSQL.md) and [HA/PostgreSQL](../HA/PostgreSQL.md)
 > for server install, `pg_hba.conf` auth, and replication.

@@ -18,41 +18,69 @@ systemd service or a runbook I can hand to someone else.
 
 ##  Repo Map
 
+Each folder has its own `README.md` index. Open the folder on GitHub and it shows up first.
+
 ```
 devops/
 ├── README.md                 # you are here
-├── git.md                    # Git + gh CLI: workflow, conventional commits, recovery
-├── GCP.md                    # gcloud: compute, GKE, VPC, HA VPN / Cloud Router / BGP
 │
-├── Linux/                    # the heart of the homelab
-│   ├── Linux.md              # base toolbox: packages, networking, SSH, firewall, systemd
-│   ├── Linux-MyStuff.md      # personal desktop setup, aliases, download automation
-│   ├── Docker.md             # images, compose, build/push, inspect & debug
-│   ├── Docker-Swarm.md       # multi-host orchestration: services, Raft quorum, stacks
-│   ├── k8s.md                # kubeadm cluster: control plane, CNI, MetalLB, NGINX ingress
-│   ├── k8s-CI-CD.md          # CI → CD pipeline notes for Kubernetes
-│   ├── KVM.md                # virsh + qemu-img + virt-customize, automated VM provisioning
-│   ├── Proxmox.md            # Proxmox VE 9.2: qm VMs, pct LXC, ZFS, Ceph, clustering
-│   ├── PostgreSQL.md         # client/server install + day-to-day psql
-│   ├── HA-PostgreSQL.md      # active/standby HA Postgres 18 runbook (architecture + steps)
-│   ├── HA-NFS-Server.md      # DRBD + Pacemaker/Corosync active/passive NFS cluster
-│   ├── Storage.md            # NFS, mounts, and storage plumbing
-│   ├── Terraform.md          # IaC: install, core workflow, project layout, state
-│   ├── Ansible.md            # agentless config mgmt: inventory, ad-hoc, playbooks
+├── Linux/                    # base OS toolbox
+│   ├── Packages-System.md    # apt, system info, shell script template
+│   ├── Networking.md         # interfaces, routes, DNS, SSH, firewall
+│   ├── Processes-Services.md # processes, systemctl, logs, cron
+│   ├── Files-Search.md       # find & grep, file listing, archives, disk & memory
+│   ├── Users-Groups.md       # users, sudo, groups
 │   ├── RHEL.md               # hardening & compliance: SELinux, OpenSCAP, FIPS
 │   ├── Caddy.md              # Caddy install + Caddyfile reverse proxy
-│   └── vscode.md             # editor tweaks (multi-command, settings.json)
+│   └── MyStuff.md            # personal desktop setup, aliases, download automation
 │
-├── SQL/                      # SQL command cheat-sheets (PostgreSQL-flavored)
+├── Docker/
+│   ├── Docker.md             # install, inspect, build/push, run, cleanup
+│   ├── Compose.md            # docker-compose.yml examples
+│   ├── Dockerfile.md         # Dockerfile patterns, BuildKit cache/secret mounts
+│   └── Swarm.md              # multi-host orchestration: services, Raft quorum, stacks
+│
+├── Kubernetes/
+│   ├── Kubectl.md            # day-to-day kubectl
+│   ├── Install.md            # kubeadm install, init, join, Calico CNI
+│   ├── Controllers.md        # Metrics Server, MetalLB, NGINX ingress
+│   ├── NFS-Storage.md        # NFS CSI driver, dynamic + static provisioning
+│   └── CI-CD.md              # Docker Hub + private registry workflows
+│
+├── HA/                       # Step 1→N runbooks
+│   ├── PostgreSQL.md         # active/standby HA Postgres 18 (Patroni, etcd, HAProxy, Keepalived)
+│   └── NFS.md                # DRBD + Pacemaker/Corosync active/passive NFS cluster
+│
+├── Virtualization/
+│   ├── KVM.md                # install, virsh, cloud images, qemu-img, virt-customize
+│   ├── KVM-Networking.md     # virbr0, NetworkManager bridge, libvirt networks
+│   ├── KVM-Cloud-init.md     # cloud-init configs + seed ISO
+│   ├── KVM-Automation.md     # end-to-end VM creation script
+│   ├── Proxmox.md            # Proxmox VE 9.2: qm VMs, pct LXC, ZFS, Ceph, clustering
+│   └── Hyper-V.md            # Hyper-V VM lifecycle + PowerShell provisioning scripts
+│
+├── Storage/                  # README compares the object stores
+│   ├── NFS.md                # NFS server for POSIX mounts
+│   ├── MinIO.md · Garage.md · SeaweedFS.md   # self-hosted S3
+│
+├── Databases/
+│   ├── PostgreSQL.md         # client/server install + day-to-day psql
+│   ├── pgloader.md           # migrating MSSQL / MySQL / SQLite → PostgreSQL
 │   ├── SELECT.md             # reading data: WHERE, JOINs, GROUP BY, CTEs, window fns
 │   ├── CREATE.md             # DDL: tables, types, constraints, indexes, views, ALTER
-│   ├── UPDATE.md             # writing data: INSERT, UPDATE, DELETE, UPSERT, transactions
-│   └── pgloader.md           # migrating MSSQL / MySQL / SQLite → PostgreSQL
+│   └── UPDATE.md             # writing data: INSERT, UPDATE, DELETE, UPSERT, transactions
 │
-├── Windows Server/
-│   └── Hyper-v.md            # Hyper-V VM lifecycle + PowerShell provisioning scripts
+├── IaC/
+│   ├── Terraform.md          # install, core workflow, project layout, state
+│   └── Ansible.md            # agentless config mgmt: inventory, ad-hoc, playbooks
 │
-└── GCP/                      # (reserved — gcloud working files)
+├── Cloud/
+│   ├── GCP.md                # gcloud: compute, GKE, VPC, HA VPN / Cloud Router / BGP
+│   └── GCP-Terraform.md      # GCP resources with Terraform
+│
+└── Tools/
+    ├── git.md                # Git + gh CLI: workflow, conventional commits, recovery
+    └── vscode.md             # editor tweaks (multi-command, settings.json)
 ```
 
 ---
@@ -61,13 +89,14 @@ devops/
 
 | ? | > |
 |---|---|
-| VM'ing | [KVM](Linux/KVM.md) · [Proxmox](Linux/Proxmox.md) · [Hyper-V](Windows%20Server/Hyper-v.md) |
-| Clustering | [k8s](Linux/k8s.md) · [Docker Swarm](Linux/Docker-Swarm.md) |
-| Get High | [HA PostgreSQL](Linux/HA-PostgreSQL.md) · [HA NFS](Linux/HA-NFS-Server.md) |
-|  SQL syntax | [SELECT](SQL/SELECT.md) · [CREATE](SQL/CREATE.md) · [UPDATE](SQL/UPDATE.md) |
-| Migrate to Postgres | [pgloader](SQL/pgloader.md) |
-| Codify infra | [Terraform](Linux/Terraform.md) · [Ansible](Linux/Ansible.md) |
-| Harden a box | [RHEL](Linux/RHEL.md) · [Linux › Firewall](Linux/Linux.md) |
+| VM'ing | [KVM](Virtualization/KVM.md) · [Proxmox](Virtualization/Proxmox.md) · [Hyper-V](Virtualization/Hyper-V.md) |
+| Clustering | [Kubernetes](Kubernetes/README.md) · [Docker Swarm](Docker/Swarm.md) |
+| Get High | [HA PostgreSQL](HA/PostgreSQL.md) · [HA NFS](HA/NFS.md) |
+|  SQL syntax | [SELECT](Databases/SELECT.md) · [CREATE](Databases/CREATE.md) · [UPDATE](Databases/UPDATE.md) |
+| Migrate to Postgres | [pgloader](Databases/pgloader.md) |
+| Codify infra | [Terraform](IaC/Terraform.md) · [Ansible](IaC/Ansible.md) |
+| Harden a box | [RHEL](Linux/RHEL.md) · [Linux › Firewall](Linux/Networking.md#firewall) |
+| Store stuff | [NFS](Storage/NFS.md) · [Object storage](Storage/README.md) |
 
 ---
 
