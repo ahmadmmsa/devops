@@ -26,6 +26,7 @@ devops/
 │
 ├── Linux/                    # the heart of the homelab
 │   ├── Linux.md              # base toolbox: packages, networking, SSH, firewall, systemd
+│   ├── Linux-MyStuff.md      # personal desktop setup, aliases, download automation
 │   ├── Docker.md             # images, compose, build/push, inspect & debug
 │   ├── Docker-Swarm.md       # multi-host orchestration: services, Raft quorum, stacks
 │   ├── k8s.md                # kubeadm cluster: control plane, CNI, MetalLB, NGINX ingress
