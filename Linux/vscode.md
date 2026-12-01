@@ -1,13 +1,12 @@
+# VS Code
 
+Editor tweaks I set up on every machine.
 
+## Wrap selection in a bash block (multi-command)
+Select text, press `Shift+/`, and it becomes a fenced ```` ```bash ```` block.
 
-vs code install extension "multi-command"
-
-
-in search "> Open User Settings (JSON)
-
-
-
+1. Install the **multi-command** extension.
+2. Command Palette → `> Open User Settings (JSON)`, add:
 ```json
 {
     "multiCommand.commands": [
@@ -26,11 +25,7 @@ in search "> Open User Settings (JSON)
     ]
 }
 ```
-
-
-
-> Open Keyboard Shortcuts (JSON)
-
+3. Command Palette → `> Open Keyboard Shortcuts (JSON)`, add:
 ```json
 [
     {
@@ -40,3 +35,4 @@ in search "> Open User Settings (JSON)
     }
 ]
 ```
+> The binding only fires while text is selected (`editorHasSelection`), so a normal `?` still types.

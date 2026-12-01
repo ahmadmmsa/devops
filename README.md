@@ -39,7 +39,7 @@ devops/
 │   ├── Terraform.md          # IaC: install, core workflow, project layout, state
 │   ├── Ansible.md            # agentless config mgmt: inventory, ad-hoc, playbooks
 │   ├── RHEL.md               # hardening & compliance: SELinux, OpenSCAP, FIPS
-│   ├── caddy.md              # Caddy install + Caddyfile reverse proxy
+│   ├── Caddy.md              # Caddy install + Caddyfile reverse proxy
 │   └── vscode.md             # editor tweaks (multi-command, settings.json)
 │
 ├── SQL/                      # SQL command cheat-sheets (PostgreSQL-flavored)

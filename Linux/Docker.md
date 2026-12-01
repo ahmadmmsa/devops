@@ -1,7 +1,20 @@
-
 # Docker
 
-## packages
+Single-host containers: install, inspect/debug, build and push, run/stop, cleanup, save/load, compose examples, and Dockerfile patterns. Multi-host orchestration is in [Docker-Swarm](Docker-Swarm.md).
+
+- [Packages](#packages)
+- [Inspect / debug](#inspect--debug)
+- [List](#list)
+- [Build](#build)
+- [Run & Stop](#run--stop)
+- [Remove](#remove)
+- [Save & Load](#save--load)
+- [Swarm](#swarm)
+- [docker-compose.yml examples](#docker-composeyml-examples)
+- [Advanced](#advanced)
+- [Dockerfile](#dockerfile)
+
+## Packages
 ```bash
 sudo apt install -y docker.io docker-compose-v2 docker-buildx
 ```
@@ -12,7 +25,7 @@ sudo usermod -aG docker $USER
 newgrp docker
 ```
 
-## Inspect / debug 
+## Inspect / debug
 ```bash
 docker compose logs -f
 docker compose logs -f odoo  # follow logs
@@ -109,41 +122,8 @@ docker save -o my-api.tar my-api:latest   # Save image to a file
 docker load -i my-api.tar                 # Load it back on another machine
 ```
 
-## SWARM
-
-```bash
-docker swarm init --advertise-addr <manager-IP>
-# verify > Swarm: active
-docker info
-# list of nodes in the swarm
-docker node ls
-# get the token
-docker swarm join-token worker
-# run on worker to join
-docker swarm join --token <join-token> <manager-IP>:2377
-# inspect a node from the manager
-docker node inspect <worker-name>
-
-# autolock
-docker swarm update --autolock=true
-# to unlock
-docker swarm unlock
-# forgot the key
-docker swarm unlock-key
-
-docker node update --availability drain [node name]
-docker node update --availability pause [node name]
-docker node update --availability active [node name]
-
-# promote/demote to a manager
-docker node promote [node name]
-docker node demote [node name]
-
-docker swarm leave
-docker swarm leave --force
-
-docker node rm [node name 1] [node name 2]
-```
+## Swarm
+Multi-host orchestration (init, join, nodes, autolock, leave) lives in [Docker-Swarm](Docker-Swarm.md).
 
 
 

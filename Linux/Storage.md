@@ -1,11 +1,14 @@
+# Storage
 
+Shared storage for the homelab: an NFS server for POSIX file mounts, and three self-hosted S3-compatible object stores compared and installed.
 
+- [NFS](#nfs-network-file-system)
+- [Object storage (comparison)](#object-storage)
+- [MinIO](#minio-1)
+- [Garage v2.x](#garage-v2x)
+- [SeaweedFS 4.32](#seaweedfs-432)
 
-
-
-
-
-# NFS (Network File System)
+## NFS (Network File System)
 if you require POSIX-compliant file mounting
 
 ```bash
@@ -90,9 +93,9 @@ services:
 <br><br>
 
 
-# Object Storage
+## Object Storage
 
-## [MinIO](#minio-1)
+### [MinIO](#minio-1)
 Advantages: 
 * Perfect 1:1 AWS S3 API match; 
 * gorgeous, powerful admin UI; 
@@ -104,7 +107,7 @@ Disadvantages:
 * rigid, complex drive scaling; 
 * chokes on millions of tiny files.
 
-## [SeaweedFS](#seaweedfs-432)
+### [SeaweedFS](#seaweedfs-432)
 Advantages: 
 * Blazing fast for millions of small files; 
 * highly permissive Apache 2.0 license; 
@@ -114,7 +117,7 @@ Disadvantages:
 *  Complex architecture (requires managing separate Masters, Volume servers, and Filers); 
 *  messy documentation.
 
-## [Garage](#garage-v2x)
+### [Garage](#garage-v2x)
 Advantages: 
 * Ultra-lightweight (runs on 20MB RAM); 
 * masterless architecture with zero central coordination; 
@@ -127,7 +130,7 @@ Disadvantages:
 
 <br>
 
-# MinIO
+## MinIO
 
 Prerequisites:
 ```bash
@@ -166,7 +169,7 @@ web console at http://<your-server-ip>:9001 to create buckets and manage access 
 <br><br>
 
 
-# Garage v2.x
+## Garage v2.x
 
 ```bash
 sudo useradd --system --home /var/lib/garage --shell /usr/sbin/nologin garage
@@ -196,7 +199,7 @@ openssl rand -hex 32
 # 4b0b8ab8b02f4f7f4b6b6c1d5d38d9d68f90e3c1e2d6cbf7d15db43c7dcb8fa8
 ```
 
-## Configuration
+### Configuration
 
 ```bash
 sudo nano /etc/garage/garage.toml
@@ -229,7 +232,7 @@ sudo chown root:garage /etc/garage/garage.toml
 sudo chmod 640 /etc/garage/garage.toml
 ```
 
-## Systemd Service
+### Systemd Service
 
 ```bash
 sudo nano /etc/systemd/system/garage.service
@@ -280,7 +283,7 @@ systemctl status garage
 journalctl -u garage -f
 ```
 
-## Firewall
+### Firewall
 
 ```bash
 sudo ufw allow 3900/tcp
@@ -288,7 +291,7 @@ sudo ufw allow 3900/tcp
 # Verify:
 ss -tulpn | grep garage
 ```
-## Testing
+### Testing
 
 ```bash
 curl http://localhost:3900
@@ -299,7 +302,7 @@ curl http://localhost:3900
 
 <br><br>
 
-# SeaweedFS 4.32
+## SeaweedFS 4.32
 
 ```bash
 sudo useradd --system --home /var/lib/seaweedfs --shell /usr/sbin/nologin seaweedfs
@@ -326,7 +329,7 @@ rm linux_amd64.tar.gz
 weed version
 ```
 
-## Systemd Service
+### Systemd Service
 
 ```bash
 sudo nano /etc/systemd/system/seaweedfs.service
@@ -383,7 +386,7 @@ systemctl status seaweedfs
 journalctl -u seaweedfs -f
 ```
 
-## Firewall
+### Firewall
 
 ```bash
 sudo ufw allow 8333/tcp
@@ -397,7 +400,7 @@ ss -tulpn | grep weed
 ```
 
 
-## Testing
+### Testing
 
 ```bash
 curl http://localhost:8333

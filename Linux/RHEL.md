@@ -14,7 +14,7 @@ Mandatory access control is **SELinux** (not AppArmor); compliance is scanned/re
 
 ---
 
-# OpenSCAP
+## OpenSCAP
 
 Scans the system against an SCAP **profile** (STIG/CIS/etc.) shipped in the
 `scap-security-guide` package, reports pass/fail per rule, and can auto-remediate.
@@ -56,7 +56,7 @@ sudo ansible-playbook fix.yml                # idempotent, version-controllable,
 > disables root SSH, tightens ciphers). Always scan → read `report.html` → review the generated
 > `fix.sh`/`fix.yml` before applying, and keep console access. Re-scan after to confirm.
 
-# SELinux
+## SELinux
 
 Mandatory access control. Every process/file has a **context** `user:role:type:level`; the
 policy decides what a **type** (domain) may touch. Denials are logged, not silent.
@@ -103,7 +103,7 @@ sudo ausearch -m AVC -ts recent | audit2allow -M mypol && sudo semodule -i mypol
 > system-wide. 90% of denials are a wrong file context → `restorecon`, or a missing boolean →
 > `setsebool -P`. Use `chcon` only for quick tests; it doesn't survive a filesystem relabel.
 
-# AppArmor
+## AppArmor
 
 **Not used on RHEL.** AppArmor is the MAC system on Debian/Ubuntu/SUSE; RHEL ships **SELinux**
 instead (see above) and AppArmor is not packaged or supported. If you're hardening a RHEL host,
@@ -123,7 +123,7 @@ sudo aa-logprof                        # interactively update a profile from den
 | Mode toggle  | `setenforce 0/1`                    | `aa-complain` / `aa-enforce`     |
 | Debug        | `ausearch` / `sealert`              | `aa-logprof`                     |
 
-# FIPS 140-2/3 validation
+## FIPS 140-2/3 validation
 
 Puts the OS crypto libraries into FIPS mode so only validated algorithms are used — required
 for US federal / regulated workloads. One command flips it system-wide.
@@ -147,7 +147,7 @@ sudo fips-mode-setup --disable && sudo reboot
 > made with a now-disallowed algorithm). FIPS bans MD5, some curves, short RSA — legacy clients,
 > old TLS, and MD5 checksums will break. Test in staging first.
 
-# Common Criteria EAL4+
+## Common Criteria EAL4+
 
 A formal product certification (the *evaluated configuration*), not something you "install".
 RHEL is CC-certified at **EAL4+** on specific hardware + a specific minor release. You don't run
@@ -170,7 +170,7 @@ sudo auditctl -s                              # audit subsystem status
 - In practice CC = SELinux enforcing + FIPS + a locked-down auditd policy + documented procedures.
 - Check the validated list: <https://www.commoncriteriaportal.org/products/>
 
-# DoD STIG profiles
+## DoD STIG profiles
 
 DISA STIG = the US DoD hardening baseline. Shipped as an OpenSCAP profile, so you scan/remediate
 it the same way as any other profile — just point at the STIG profile ID.

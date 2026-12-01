@@ -1,5 +1,8 @@
+# Linux
 
-# Table of Contents
+Base Ubuntu/Debian toolbox: packages, system info, networking, SSH, firewall, processes, systemd, logs, search, disks, archives, users/groups, cron, shell scripting, plus my own desktop setup.
+
+## Table of Contents
 
 -   [Package Management](#package-management)
 -   [System Information](#system-information)
@@ -16,11 +19,12 @@
 -   [Users](#users)
 -   [Groups](#groups)
 -   [Cron Jobs](#cron-jobs)
+-   [Shell Script](#shell-script)
 -   [My-Stuff](#my-stuff)
 
 ---
 
-# Package Management
+## Package Management
 
 ``` bash
 sudo apt update
@@ -33,7 +37,7 @@ dpkg --list
 snap list
 ```
 ---
-# System Information
+## System Information
 
 ``` bash
 cat /etc/os-release
@@ -55,7 +59,7 @@ sudo dmidecode -t processor | grep Version
 cat /sys/devices/virtual/dmi/id/product_name
 ```
 ---
-# Networking
+## Networking
 monitoring
 ```bash
 sudo iftop    # apt install iftop
@@ -183,7 +187,7 @@ nano /etc/sysctl.conf
 sysctl -p
 ```
 ---
-# SSH
+## SSH
 
 scp & rsync
 ```bash
@@ -251,7 +255,7 @@ PubkeyAuthentication yes
 sudo systemctl reload sshd
 ```
 ---
-# Firewall
+## Firewall
 
 ``` bash
 ufw status verbose
@@ -280,7 +284,7 @@ journalctl -xe | grep ufw
 ```
 ---
 
-# Processes
+## Processes
 
 ```bash
 ps -He      # minimalist view
@@ -340,7 +344,7 @@ snap list
 
 ---
 
-# Systemctl
+## Systemctl
 
 Shows only active (running) units
 ``` bash
@@ -372,7 +376,7 @@ systemctl is-enabled nginx
 
 ---
 
-# Logs
+## Logs
 
 ```bash
 sudo journalctl -u nginx -f
@@ -392,7 +396,7 @@ find . -type f -name "*.txt" -exec mv -t /path/to/destination/ {} +
 
 ---
 
-# Find & Grep
+## Find & Grep
 
 ```bash
 # "/"  Every file on the hard drive.
@@ -552,7 +556,7 @@ awk -F: '/keyword/ {print $1, $5}' file | sort | column -t
 
 ---
 
-# Disk & Memory
+## Disk & Memory
 
 ``` bash
 # DiskFree
@@ -616,7 +620,7 @@ alias dft='df -ahT --total'
 
 ---
 
-# Compression
+## Compression
 
 ``` bash
 # Compress
@@ -701,7 +705,7 @@ tar -czf "backup-$(date +%Y%m%d-%H%M%S).tar.gz" /important/data
 
 ---
 
-# File Listing
+## File Listing
 
 ``` bash
 ls -a
@@ -719,7 +723,7 @@ ls -a
 
 ---
 
-# Users
+## Users
 
 basic commands
 
@@ -855,7 +859,7 @@ openssl passwd -6 "yourpasswordhere"
 ```
 ---
 
-# Groups
+## Groups
 
 list groups from file
 ``` bash
@@ -913,7 +917,7 @@ setfacl -b /path/to/folder
 
 ---
 
-# Cron Jobs
+## Cron Jobs
 
 ``` bash
 # Edit
@@ -1019,7 +1023,7 @@ chmod 0600 ~/.pgpass
 30 2 * * * /usr/bin/pg_dump -U postgres -d db_name > /backups/db_$(date +\%F).sql
 ```
 ---
-# Shell Script
+## Shell Script
 
 ```bash
 #!/bin/bash
@@ -1052,7 +1056,7 @@ main "$@"
 
 ---
 
-# My Stuff
+## My Stuff
 
 ```bash
 # make Terminator the default terminal

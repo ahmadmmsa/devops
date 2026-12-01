@@ -1,21 +1,25 @@
+# Kubernetes (kubeadm)
 
-## Table of Contents
-- [Installation](##Installation)
-- [Init Control Plane & join command](#initialize-control-plane)
-- [Installing CNI](#installing-a-cni)
-- [Production Controllers](#production-controllers)
-- - [Load Balance](#bare-metal-load-balancer-metallb)
-- - [Ingress NGINX](#nginx-ingress-controller)
+Bare-metal kubeadm cluster on Ubuntu: kubectl day-to-day, install, control plane and join, Calico CNI, MetalLB, NGINX ingress, and NFS-backed storage. Image build/push workflows live in [k8s-CI-CD](k8s-CI-CD.md).
+
+- [Kubectl](#kubectl)
+- [Installation](#installation)
+- [Initialize control plane](#initialize-control-plane)
+- [Control plane join command](#control-plane-join-command)
+- [Installing a CNI](#installing-a-cni)
+- [Production controllers & APIs](#production-controllers--apis)
+  - [Metrics Server](#metrics-server)
+  - [Load balancer (MetalLB)](#bare-metal-load-balancer-metallb)
+  - [NGINX Ingress](#nginx-ingress-controller)
 - [NFS](#nfs)
-- - [NFS CSI Driver](#nfs-csi-driver)
-- [Creating a Local Registry](#creating-a-local-registry)
-- [DockerHub](#dockerhub-workflow)
+  - [NFS CSI driver](#nfs-csi-driver)
+  - [Dynamic provisioner nfs-csi](#dynamic-provisioner-nfs-csi)
+  - [Static provisioning](#static-provisioning)
+- [Calico: bad or conflicting IP pool](#calico-bad-or-conflicting-ip-pool)
+- [Creating a local registry](k8s-CI-CD.md#private-registry-workflow)
+- [Docker Hub](k8s-CI-CD.md#docker-hub-workflow)
 
-
-<br>
-
- 
-## Kubectl 
+## Kubectl
 
 Exec into the pod
 ```bash
@@ -33,7 +37,7 @@ kubectl apply -f k8s/ -R
 kubectl apply -f k8s/frontend-deployment.yaml
 # Dry Run Check for syntax errors
 kubectl apply -f . --dry-run=client 
-# diffrence use before apply
+# difference: use before apply
 kubectl diff -f . 
 ```
 
@@ -239,7 +243,7 @@ chown $(id -u):$(id -g) $HOME/.kube/config
  
  <br>
 
-## control plane Join command
+## Control plane join command
 ```bash
 kubeadm token create --print-join-command
 ```
@@ -250,7 +254,7 @@ kubeadm token create --print-join-command
  
  ----
 
-## installing a CNI 
+## Installing a CNI
 
 ```bash
 # Install the Tigera Operator (v3.30 for K8s 1.30)
@@ -304,7 +308,7 @@ cat /etc/cni/net.d/10-calico.conflist
 <br>
 
 
-## Metrics Server
+### Metrics Server
 
 ```bash
 kubectl apply -f \
@@ -322,7 +326,7 @@ kubectl get pods
 
 <br>
 
-## Bare-Metal Load Balancer (MetalLB)
+### Bare-Metal Load Balancer (MetalLB)
 check version [github](https://github.com/metallb/metallb/releases)
 
 ```bash
@@ -357,7 +361,7 @@ kubectl get pods -n metallb-system
 <br>
 
 
-## NGINX Ingress Controller
+### NGINX Ingress Controller
 check version [github](https://github.com/kubernetes/ingress-NGINX)
 
 Bare-metal install command
@@ -382,7 +386,7 @@ MetalLB assigns an external IP behaves similar to cloud
 
 <br>
 
-# NFS
+## NFS
 
 
 ```bash
@@ -424,7 +428,7 @@ showmount -e nfs-server-ip # client view of exports
 ```
 
 
-## NFS CSI Driver
+### NFS CSI Driver
 
 ```bash
 #Verify installation
@@ -443,7 +447,7 @@ curl -skSL https://raw.githubusercontent.com/kubernetes-csi/csi-driver-nfs/v4.11
 
 ```
 
-## dynamic provisioner nfs-csi
+### Dynamic provisioner nfs-csi
 
 ```yaml
 apiVersion: storage.k8s.io/v1
@@ -517,7 +521,7 @@ services:
 <br>
 <br>
 
-## Static Provisioning
+### Static Provisioning
 
 ```bash
 sudo mkdir -p /srv/odoo/filestore/odoo-19-data
@@ -597,7 +601,7 @@ securityContext:
 
 <br>
 
-## Bad or Conflicting IP pool
+## Calico: bad or conflicting IP pool
 
 Create a new IP pool
 

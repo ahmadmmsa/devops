@@ -1,11 +1,18 @@
+# KVM / libvirt
 
+QEMU/KVM VMs driven from the CLI: `virsh` lifecycle, cloud images, bridged networking, cloud-init seed ISOs, `qemu-img` / `virt-customize`, and a script that builds VMs end to end.
 
+- [virsh commands](#virsh-commands)
+- [Cloud images](#cloud-images)
+- [Install](#install)
 - [Network](#network)
+- [Cloud-init config files](#cloud-init-config-files)
+- [Build cloud-init ISO](#build-cloud-init-iso)
 - [qemu-img commands](#qemu-img-commands)
 - [virt-customize commands](#virt-customize-commands)
-- [Automate Vm creation](#automate-vm-creation)
-- [other](#other)
-
+- [Increase RAM and CPU](#increase-ram-and-cpu)
+- [Automate VM creation](#automate-vm-creation)
+- [Image transfer & port forwarding](#image-transfer--port-forwarding)
 
 ## virsh commands
 
@@ -46,11 +53,11 @@ rm /var/lib/libvirt/images/vm_name.qcow2
 
 ```
 
-get a cloud image:
+## Cloud images
 ```bash
 aria2c -x 16 -s 16 https://*.img
 ```
- - https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-amd64.img
+- https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-amd64.img
 - https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-amd64.img
 - https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-generic-amd64.qcow2
 - https://dl.rockylinux.org/pub/rocky/9/images/x86_64/Rocky-9-GenericCloud.latest.x86_64.qcow2
@@ -58,7 +65,7 @@ aria2c -x 16 -s 16 https://*.img
 - https://download.fedoraproject.org/pub/fedora/linux/releases/44/Cloud/x86_64/images/Fedora-Cloud-Base-Generic-44-1.7.x86_64.qcow2
 
 
-# install
+## Install
 
 stable libvirt stack:
 ```bash
@@ -72,9 +79,9 @@ newgrp libvirt
 ```
 <br>
 
-# Network
+## Network
 
-## use libvirt Default bridge (virbr0)
+### Use the libvirt default bridge (virbr0)
 
 ```bash
 sudo virsh net-start default
@@ -82,7 +89,7 @@ sudo virsh net-autostart default
 ```
 > and in virt-install use the flag --network network=default 
 
-## Creat a Bridge using networkmanager(desktop) optional
+### Create a bridge with NetworkManager (desktop, optional)
 ```bash
 #Check interface Look for: enp3s0, eth0, ens33
 ip link
@@ -118,7 +125,7 @@ create VM NIC:
 nmcli connection show
 ```
 
-## Create a Network Definition for libvirt (optional)
+### Create a network definition for libvirt (optional)
 
 ```bash
 cat <<EOF > /tmp/bridge.xml
@@ -172,7 +179,7 @@ sudo virsh net-list --all
 
 <br>
 
-## Create cloud-init config files
+## Cloud-init config files
 
 ### meta-data
 ```bash
@@ -205,7 +212,7 @@ EOF
 
 <br>
 
-### runcmd Examples:
+### runcmd examples
 
 install and enable a service
 ```bash
@@ -250,7 +257,7 @@ runcmd:
   - sysctl --system
 ```
 
-### bootcmd Examples:
+### bootcmd examples
 
 sysctl / kernel tuning
 ```bash
@@ -366,7 +373,7 @@ virt-install \
 <br>
 
 
-# qemu-img commands
+## qemu-img commands
 
 
 ```bash
@@ -388,7 +395,7 @@ qemu-img convert -f raw -O qcow2 ubuntu-base.img ubuntu-base.qcow2
 
 <br>
 
-# virt-customize commands
+## virt-customize commands
 
 ```bash
 virt-customize -a /var/lib/libvirt/images/vms/disk.qcow2 \
@@ -405,7 +412,7 @@ virt-customize -a /var/lib/libvirt/images/vms/disk.qcow2 \
 
 <br>
 
-# Increase RAM and CPU
+## Increase RAM and CPU
 
 ```bash
 sudo virsh setmaxmem kube2 4194304 --config
@@ -420,7 +427,7 @@ sudo virsh setvcpus kube2 4 --config
 
 <br>
 
-# Automate VM creation
+## Automate VM creation
 
 ```bash
 sudo chmod +x create-vm.sh
@@ -932,10 +939,10 @@ CREATE_NEW_VM_SCRIPT
 ```
 
 
-## other 
+## Image transfer & port forwarding
 
 ```bash
-# transfering imgages to another server
+# transferring images to another server
 scp -r root@192.168.8.70:/var/lib/libvirt/images/vms/ .
 # or if rsync installed on both server and client
 rsync -avz --sparse -e ssh root@192.168.8.70:/var/lib/libvirt/images/vms/ ./vms/
